@@ -10,7 +10,7 @@ const props = defineProps<{
 
 // 域名 → 头像，与原站 themes/sxiaohe/scripts/tag/link.js 保持一致
 const avatarUrls: Record<string, string> = {
-	'github.com': '/img/icon/github.webp',
+	'github.com': '/img/icon/git.webp',
 	'gitee.com': '/img/icon/gitee.webp',
 	'zhihu.com': '/img/icon/zhihu.webp',
 }
