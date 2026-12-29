@@ -1,0 +1,17 @@
+// 全站样式入口：由 scripts/theme-to-scss.mjs 生成
+// 顺序与原站 head 注入顺序一致，勿随意调整
+
+@use './base';
+@use './highlight';
+@use './layout';
+@use './structural';
+@use './page';
+@use './content';
+@use './mode';
+@use './post';
+@use './page-diy';
+@use './lib';
+@use './search';
+@use './colors';
+@use './diy';
+@use './about';

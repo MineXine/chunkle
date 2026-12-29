@@ -1,0 +1,23 @@
+// 全站仅三个断点（源自 clarity 规范，禁止新增）
+// 写法固定「反向用 not」：桌面用 above，窄屏用 below
+@use 'sass:map';
+
+$breakpoints: (
+	'phone': 528px,
+	'mobile': 768px,
+	'tablet': 1080px,
+);
+
+// ≤ 断点（平板及以下）
+@mixin below($name) {
+	@media (max-width: map.get($breakpoints, $name)) {
+		@content;
+	}
+}
+
+// > 断点（仅桌面）
+@mixin above($name) {
+	@media not (max-width: map.get($breakpoints, $name)) {
+		@content;
+	}
+}

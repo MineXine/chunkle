@@ -1,0 +1,97 @@
+// 布局辅助：第三方组件、加载动画、聊天
+// 由 scripts/theme-to-scss.mjs 从主题源生成，请勿手改
+
+/* ── _layout/third-party.styl ── */
+#vcomment {
+  font-size: 1.1em;
+}
+#vcomment .vbtn {
+  border: none;
+  background: var(--btn-bg);
+  color: var(--btn-color);
+}
+#vcomment .vbtn:hover {
+  background: var(--btn-hover-color);
+}
+#vcomment .vimg {
+  -webkit-transition: all 0.3s;
+  -moz-transition: all 0.3s;
+  -o-transition: all 0.3s;
+  -ms-transition: all 0.3s;
+  transition: all 0.3s;
+}
+#vcomment .vimg:hover {
+  -webkit-transform: rotate(360deg);
+  -moz-transform: rotate(360deg);
+  -o-transform: rotate(360deg);
+  -ms-transform: rotate(360deg);
+  transform: rotate(360deg);
+}
+#vcomment .vcards .vcard .vcontent.expand:before,
+#vcomment .vcards .vcard .vcontent.expand:after {
+  z-index: 22;
+}
+#waline-wrap {
+  --waline-font-size: 1.1em;
+  --waline-theme-color: #49b1f5;
+  --waline-active-color: #ff7242;
+}
+#waline-wrap .wl-comment-actions > button:not(last-child) {
+  padding-right: 4px;
+}
+.fireworks {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  pointer-events: none;
+}
+.medium-zoom-image--opened {
+  z-index: 99999 !important;
+  margin: 0 !important;
+}
+.medium-zoom-overlay {
+  z-index: 99999 !important;
+}
+.mermaid-wrap {
+  margin: 0 0 20px;
+  text-align: center;
+}
+.mermaid-wrap > svg {
+  height: 100%;
+}
+.utterances,
+.fb-comments iframe {
+  width: 100% !important;
+}
+#gitalk-container .gt-meta {
+  margin: 0 0 0.8em;
+  padding: 6px 0 16px;
+}
+.katex-wrap {
+  overflow: auto;
+}
+.katex-wrap::-webkit-scrollbar {
+  display: none;
+}
+mjx-container[display],
+.has-jax {
+  overflow-x: auto;
+  overflow-y: hidden;
+  line-height: normal !important;
+}
+.aplayer {
+  color: #4c4948;
+}
+#article-container .aplayer {
+  margin: 0 0 20px;
+}
+.snackbar-css {
+  border-radius: 5px !important;
+}
+
+/* ── _layout/loading.styl ── */
+
+
+/* ── _layout/chat.styl ── */
+

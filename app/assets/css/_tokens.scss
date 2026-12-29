@@ -1,0 +1,164 @@
+// ① 调色板层 --c-* / ② 语义层 --ld-* / ③ 系统层
+// 色值来自 Butterfly 主题默认色板（var.styl + darkmode.styl），非色相派生，故不做 --hue-theme 方案
+:root,
+.light {
+	color-scheme: light;
+
+	// 文本四级：标题强调 / 正文 / 次要信息 / 占位分隔
+	// 正文 #353535、暗色 .86 白：diy_color.css L282/L291 对 Butterfly --font-color 的最终覆盖
+	--c-text: #1f2d3d;
+	--c-text-1: #353535;
+	--c-text-2: #858585;
+	--c-text-3: #cacaca;
+
+	// 背景四级：页面底层 / 内嵌区块与代码 / 更深一层 / 中性悬停
+	--c-bg: #fff;
+	--c-bg-2: rgb(27 31 35 / 5%);
+	--c-bg-3: #f0f0f0;
+	--c-bg-soft: rgb(31 45 61 / 6%);
+
+	// 边框与半透明层
+	--c-border: #eee;
+	--c-bg-a50: rgb(255 255 255 / 50%);
+	--c-bg-a80: rgb(255 255 255 / 80%);
+
+	// 主色：Butterfly 亮蓝（明暗两套同值，链接/激活/滚动条）
+	--c-primary: #49b1f5;
+	--c-primary-soft: rgb(73 177 245 / 10%);
+
+	// 次强调：强青（分页/选中文本/TOC）
+	--c-accent: #00c4b6;
+	// 暖色强调：浅橙（按钮悬停/置顶标记）
+	--c-warm: #ff7242;
+	// 行内代码前景：浅红
+	--c-code: #f47466;
+
+	--c-success: #5cb85c;
+	--c-success-soft: rgb(92 184 92 / 12%);
+	--c-warning: #f0ad4e;
+	--c-warning-soft: rgb(240 173 78 / 12%);
+	--c-error: #d9534f;
+	--c-error-soft: rgb(217 83 79 / 12%);
+
+	// ② 语义层：业务代码只认 --ld-*，不判断模式
+	// 卡片半透明底：diy_color.css L665/L668 全局覆盖 --card-bg（亮 .78 白 / 暗 .7 黑）
+	// 暗色再被 diy_css 9.6 段按卡覆盖为 .6 黑，取暗色实际渲染值
+	--ld-bg-card: rgb(255 255 255 / 78%);
+	--ld-bg-blur: var(--c-bg-a80);
+	--ld-bg-active: rgb(73 177 245 / 8%);
+	// Butterfly 卡片阴影 0 3px 8px 6px rgba(7,17,27,.05) / 悬停 .09
+	--ld-shadow: rgb(7 17 27 / 5%);
+	--ld-shadow-hover: rgb(7 17 27 / 9%);
+
+	// 原站魔改层变量（diy_color.css 原值，归档卡片/分类云/友链页使用）
+	// --dark-grey/--btn-hover-color 取 L235/L236 的最终覆盖值（亮暗同值）
+	--ah-card-bg: rgb(240 241 245 / 70%);
+	--ah-hover-bg: rgb(0 0 0 / 10%);
+	--dark-grey: #a0a0a0;
+	--pseudo-hover: #ff7242;
+	--btn-bg: #49b1f5;
+	--btn-color: #fff;
+	--btn-hover-color: #00c4b6;
+	// 侧栏卡片专属：--mj-* 变量组（diy_color.css L203/L207）
+	--mj-card-bg: rgb(255 255 255 / 67%);
+	--mj-style-border: 2px solid rgb(0 255 255 / 60%);
+	// 归档/分类列表项悬停底（Butterfly --text-bg-hover）
+	--text-bg-hover: rgb(73 177 245 / 70%);
+	--june-card-bg: #fff;
+	--june-secondbg: #f7f7f9;
+	--june-secondtext: rgb(60 60 67 / 60%);
+	--june-fontcolor: #4c4948;
+	--june-blue: #3b70fc;
+	--june-shadow-border: 0 8px 16px -4px #2c2d300c;
+	--style-border: 1px solid var(--c-border);
+	--style-border-always: 1px solid var(--c-border);
+}
+
+[data-theme='dark'] {
+	color-scheme: dark;
+
+	// 文本四级（diy_color.css L291/L328 暗色最终值：正文 .86 白 / 标题纯白）
+	--c-text: #fff;
+	--c-text-1: rgb(255 255 255 / 86%);
+	--c-text-2: #858585;
+	--c-text-3: rgb(255 255 255 / 20%);
+
+	// 页面底层 darken(#121212, 2)
+	--c-bg: #0d0d0d;
+	// 卡片内区块、行内代码 #2c2c2c
+	--c-bg-2: #2c2c2c;
+	// 更深一层 lighten(#121212, 5)
+	--c-bg-3: #1f1f1f;
+	--c-bg-soft: rgb(255 255 255 / 8%);
+
+	--c-border: rgb(255 255 255 / 12%);
+	--c-bg-a50: rgb(18 18 18 / 50%);
+	--c-bg-a80: rgb(18 18 18 / 80%);
+
+	--c-primary-soft: rgb(73 177 245 / 18%);
+
+	--c-success-soft: rgb(92 184 92 / 18%);
+	--c-warning-soft: rgb(240 173 78 / 18%);
+	--c-error-soft: rgb(217 83 79 / 18%);
+
+	// 卡片抬升一级：diy 层暗色卡片实际渲染 rgba(0,0,0,.6)（diy_css 9.6 段）
+	--ld-bg-card: rgb(0 0 0 / 60%);
+	--ld-bg-blur: var(--c-bg-a80);
+	--ld-bg-active: rgb(73 177 245 / 22%);
+	// Butterfly 暗色下卡片阴影弱化
+	--ld-shadow: rgb(0 0 0 / 20%);
+	--ld-shadow-hover: rgb(0 0 0 / 35%);
+
+	// 原站魔改层变量（diy_color.css 暗色原值）
+	--ah-card-bg: #232326;
+	--ah-hover-bg: rgb(255 255 255 / 20%);
+	--dark-grey: rgb(255 255 255 / 74.6%);
+	// 侧栏卡片专属（diy_color.css L213 + diy_css 9.6 暗色青绿描边）
+	--mj-card-bg: rgb(0 0 0 / 60%);
+	--mj-style-border: 2px solid rgb(56 211 203 / 80%);
+	// Butterfly 暗色按钮（index.css L6662-L6663）
+	--btn-bg: #1f1f1f;
+	--btn-color: rgb(255 255 255 / 70%);
+	// 归档/分类列表项悬停底
+	--text-bg-hover: #383838;
+	--june-card-bg: #1b1c20;
+	--june-secondbg: #30343f;
+	--june-secondtext: #a1a2b8;
+	--june-fontcolor: #f7f7fa;
+	--june-blue: #0084ff;
+}
+
+:root {
+	// ③ 系统层 —— 字体（Butterfly 默认栈）
+	--font-basic: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Lato, Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+	--font-monospace: consolas, Menlo, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+
+	// 排版基准（Butterfly 全局 14px / 行高 2）
+	--global-font-size: 14px;
+	--global-line-height: 2;
+	--line-height-code: 1.6;
+
+	// 布局尺寸
+	--sidebar-width: 300px;
+	--aside-width: 300px;
+	--header-height: 60px;
+
+	// 阴影
+	--box-shadow-card: 0 0 10px var(--ld-shadow);
+	--box-shadow-card-hover: 0 0 16px var(--ld-shadow-hover);
+
+	// ④ 动效令牌（见 animation.scss）
+	--motion-duration: 0.3s;
+	--motion-fade-duration: 0.2s;
+	--motion-exit-duration: 0.1s;
+	--motion-delay: 0.05s;
+	--motion-easing: ease-out;
+	--delay: 0.2s;
+	--float-distance: 12px;
+
+	// 层级
+	--z-index-header: 90;
+	--z-index-drawer: 95;
+	--z-index-rightside: 85;
+	--z-index-mask: 97;
+}

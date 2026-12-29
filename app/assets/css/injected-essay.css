@@ -1,0 +1,4 @@
+/* page /essay/ inline block len=64 */
+#web_bg~.page:has(#essay_page) {
+  background: none!important;
+}
