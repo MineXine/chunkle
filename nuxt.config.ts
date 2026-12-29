@@ -50,13 +50,6 @@ export default defineNuxtConfig({
 
 	modules: ['@nuxt/content', '@nuxt/icon', '@vueuse/nuxt'],
 
-	nitro: {
-		publicAssets: [
-			// 原站静态资源桥接（沙箱内不能写 chunkle/public，暂存于 hexo-qcqx 工作区）
-			{ dir: 'd:/sxiaohe/sxiaohe/hexo-qcqx/_chunkle_staging', baseURL: '/' },
-		],
-	},
-
 	components: [
 		{ path: '~/components/partial', prefix: 'Z' },
 		'~/components',

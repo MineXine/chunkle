@@ -4,6 +4,12 @@
 .data
 dist
 
+# Vercel
+.vercel
+
+# Workspace metadata
+.workbuddy
+
 # Dependencies
 node_modules
 
