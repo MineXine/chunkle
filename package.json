@@ -1,0 +1,47 @@
+{
+	"name": "chunkle",
+	"type": "module",
+	"version": "0.1.0",
+	"private": true,
+	"packageManager": "pnpm@11.0.9",
+	"scripts": {
+		"prepare": "nuxt prepare",
+		"dev": "nuxt dev",
+		"build": "nuxt build",
+		"generate": "nuxt generate",
+		"preview": "nuxt preview",
+		"lint": "eslint .",
+		"lint:fix": "eslint --fix .",
+		"migrate:posts": "node scripts/migrate-posts.mjs",
+		"migrate:links": "node scripts/migrate-links.mjs",
+		"migrate:stats": "node scripts/extract-post-stats.mjs",
+		"theme:copy": "node scripts/theme-copy.mjs",
+		"theme:compile": "node scripts/theme-compile.mjs",
+		"theme:inline": "node scripts/theme-inline.mjs",
+		"theme:probe-pages": "node scripts/theme-probe-pages.mjs",
+		"theme:scss": "node scripts/theme-to-scss.mjs",
+		"theme:inject": "node scripts/inject-component-styles.mjs",
+		"deps:add": "pnpm add -D stylus@0.62.0 js-yaml nib"
+	},
+	"dependencies": {
+		"@nuxt/content": "catalog:content",
+		"@nuxt/icon": "catalog:ui",
+		"@nuxtjs/color-mode": "catalog:ui",
+		"@vueuse/core": "catalog:util",
+		"@vueuse/nuxt": "catalog:util",
+		"nuxt": "catalog:framework",
+		"vue": "catalog:framework",
+		"zod": "catalog:content"
+	},
+	"devDependencies": {
+		"@antfu/eslint-config": "catalog:quality",
+		"@iconify-json/tabler": "catalog:ui",
+		"@zinkawaii/eslint-config-css": "catalog:quality",
+		"eslint": "catalog:quality",
+		"js-yaml": "^5.6.1",
+		"nib": "^1.2.0",
+		"sass-embedded": "catalog:ui",
+		"stylus": "^0.62.0",
+		"typescript": "catalog:framework"
+	}
+}

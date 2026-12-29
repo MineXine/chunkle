@@ -1,0 +1,32 @@
+packages:
+  - .
+
+onlyBuiltDependencies:
+  - '@parcel/watcher'
+  - esbuild
+  - unrs-resolver
+
+catalogs:
+  framework:
+    nuxt: ^4.7.1
+    typescript: 6.0.3
+    vue: ^3.5.46
+  content:
+    '@nuxt/content': ^3.17.0
+    zod: ^4.6.5
+  ui:
+    '@iconify-json/tabler': ^1.2.17
+    '@nuxt/icon': ^2.5.1
+    '@nuxtjs/color-mode': ^4.0.1
+    sass-embedded: ^1.109.0
+  util:
+    '@vueuse/core': ^15.1.0
+    '@vueuse/nuxt': ^15.1.0
+  quality:
+    '@antfu/eslint-config': ^9.5.1
+    '@zinkawaii/eslint-config-css': ^0.5.4
+    eslint: ^10.15.0
+
+allowBuilds:
+  '@parcel/watcher': false
+  esbuild: false
